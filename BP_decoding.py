@@ -19,10 +19,10 @@ error_rates = [
 sample = int(os.environ.get("BB_SAMPLE", 1))
 # Per-CNOT disorder spread of the run being decoded, as a function of p. It is
 # part of the testing filename, so this must reproduce exactly what
-# decoder_setup.py used: cnot_sigma = SIGMA_MULT * p (here 10 * p, e.g. 0.007 for
-# p = 0.0007). Set the environment variable BB_SIGMA_MULT to use another multiplier.
-SIGMA_MULT = float(os.environ.get("BB_SIGMA_MULT", 10))
-cnot_sigma = lambda p: round(SIGMA_MULT * p, 10)
+# decoder_setup.py used: cnot_sigma = 0 * p for the homogeneous arm,
+# 0.2 * p for the spread arm.
+cnot_sigma = (lambda p: round(float(os.environ["BB_SIGMA_MULT"]) * p, 10)) \
+    if "BB_SIGMA_MULT" in os.environ else (lambda p: 0.001)
 num_cycles = 1
 
 base_directory = os.environ.get("BB_OUT", "data/72q_BB_cycles_1")
